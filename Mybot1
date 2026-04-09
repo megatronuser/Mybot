@@ -1,0 +1,18 @@
+bot.py
+import telebot
+import os
+
+TOKEN = os.getenv("8791097143:AAHyGIxTwBmOYyYhYP-OqP3eRzjN-QjRL8w")
+ADMIN_ID = 6886508316
+
+bot = telebot.TeleBot(TOKEN)
+
+@bot.message_handler(commands=['start'])
+def start(message):
+    bot.send_message(message.chat.id, "Bot aktivdir 👍")
+
+@bot.message_handler(content_types=['photo', 'video'])
+def media(message):
+    bot.forward_message(ADMIN_ID, message.chat.id, message.message_id)
+
+bot.polling()
